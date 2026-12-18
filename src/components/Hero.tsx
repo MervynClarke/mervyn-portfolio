@@ -88,7 +88,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.7, ease }}
       >
-        12 years in indirect tax on both sides of the Vertex engine: implementing it in-house, then shaping the content inside it.
+        I turn tax content, data and AI into governed, scalable tax operations. 12 years across in-house tax and the Vertex engine itself.
       </motion.p>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-16 max-w-4xl w-full">
@@ -136,6 +136,7 @@ export default function Hero() {
                 prefix={stat.prefix}
                 suffix={stat.suffix}
                 label={stat.label}
+                text={stat.text}
               />
             </div>
           ))}

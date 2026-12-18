@@ -1,10 +1,10 @@
 // ─── Navigation ───
 export const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Toolkit", href: "#toolkit" },
   { label: "Impact", href: "#impact" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Toolkit", href: "#toolkit" },
+  { label: "About", href: "#about" },
   { label: "Beyond Work", href: "#beyond" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -16,36 +16,43 @@ export interface Stat {
   numericValue: number;
   prefix?: string;
   suffix?: string;
+  /** Shown as-is instead of counting up (used for [bracket] placeholders) */
+  text?: string;
 }
 
 export const STATS: Stat[] = [
-  { display: "12+", label: "Years in Indirect Tax", numericValue: 12, suffix: "+" },
   {
     display: "$330K+",
-    label: "Highest Tax Recovered via Automation",
+    label: "Erroneous Tax Recovered via Automation",
     numericValue: 330,
     prefix: "$",
     suffix: "K+",
   },
   {
-    display: "2,000+",
-    label: "Taxability Categories Maintained",
-    numericValue: 2000,
-    suffix: "+",
+    display: "[X] hrs/yr",
+    label: "Hours Returned to the Business Across [N] Automations (\u2248[X] FTE)",
+    numericValue: 0,
+    text: "[X] hrs/yr",
   },
-  { display: "60+", label: "Docs \u2192 1 AI Agent", numericValue: 60, suffix: "+" },
+  {
+    display: "~1% \u2192 [X]%",
+    label: "Content Test Coverage per Release",
+    numericValue: 0,
+    text: "~1% \u2192 [X]%",
+  },
+  {
+    display: "~600",
+    label: "Hours/Year of Expert-Dependent VAT Work Made Self-Service",
+    numericValue: 600,
+    prefix: "~",
+  },
   {
     display: "50+",
     label: "Hours of Manual Review Saved per Release",
     numericValue: 50,
     suffix: "+",
   },
-  { display: "20+", label: "Professionals Mentored", numericValue: 20, suffix: "+" },
-  {
-    display: "244",
-    label: "Exemption Certificates Maintained",
-    numericValue: 244,
-  },
+  { display: "12+", label: "Years in Indirect Tax", numericValue: 12, suffix: "+" },
 ];
 
 // ─── Experience / Timeline ───
@@ -84,12 +91,14 @@ export const EXPERIENCE: Experience[] = [
     ],
     ladderCaption: "Five roles in seven years.",
     highlights: [
-      "Partner with Product and Engineering leadership to turn US state and local sales and use tax research into taxability rules and tax determination logic, extending coverage to Canada and a growing set of VAT/GST jurisdictions",
-      "Lead exemption certificate content across US and Canadian jurisdictions: a library of 244 unique certificates, exemption reasons mapped to tax-engine reason codes for accurate returns, and content health tracked in Power BI. Subject-matter expert shaping an AI-driven certificate update tool",
-      "Built AI-assisted research workflows with Copilot Studio agents. 60+ source documents are consolidated into one agent for authority lookup and legislative change monitoring, with a traceability standard that ties every AI-assisted conclusion to its primary source",
-      "Designed automated regression and QA frameworks that generate millions of scenario-level test records. They lifted validation coverage from ~1% manual spot-sampling to a statistically defensible baseline and save 50+ hours of manual review per release",
-      "Built Alteryx, SQL and Python pipelines that turn unstructured primary authority (statutes, government publications, taxing-authority websites) into normalized, queryable tax content",
-      "Led three different teams of 5\u20136 professionals at different points in my Vertex career, and regularly lead temporary cross-functional project teams pulled together for automation and content initiatives",
+      "Took content test coverage from ~1% manual spot-sampling to a statistically defensible baseline by designing automated regression and QA frameworks that generate millions of scenario-level test records, cutting release risk and saving 50+ hours of manual review per release",
+      "Turned an expert-dependent VAT test-data process (an estimated ~600 hours a year, about half a full-time role) into a self-service app; five countries\u2019 returns imported without errors",
+      "Brought AI into tax research with governance built in: Copilot Studio agents consolidate 60+ source documents for authority lookup and legislative change monitoring, under a traceability standard that ties every AI-assisted conclusion to its primary source",
+      "Built and run the executive automation scorecard (Power BI) that gives leadership one view of automation projects, time saved and ROI",
+      "Turn US state and local sales and use tax research into the taxability rules and tax determination logic inside the Vertex engine, partnering with Product and Engineering leadership; extended coverage to Canada and a growing set of VAT/GST jurisdictions",
+      "Lead exemption certificate content across US and Canadian jurisdictions (244 unique certificates): exemption reasons mapped to tax-engine reason codes so returns report correctly, content health tracked in Power BI, and subject-matter expert shaping an AI-driven certificate update tool",
+      "Made unstructured primary authority (statutes, government publications, taxing-authority websites) queryable by building Alteryx, SQL and Python pipelines that normalize it into tax content",
+      "Led three different teams of 5\u20136 professionals at different points in my Vertex career, and regularly lead cross-functional programs across Tax, Product, Engineering and Finance to ship automation and content initiatives",
       "Ran intake and delivery planning as Agile Coach, and set documentation standards and reusable playbooks",
       "Mentored 20+ analysts and researchers, including mentees who went on to manager roles",
     ],
@@ -310,7 +319,7 @@ export const PROJECTS: Project[] = [
     approach:
       "Designed AI-assisted automation to generate and validate test transactions at scale. Migrated legacy, manual workflows into standardized tooling using Alteryx Designer, Copilot-assisted Python and SQL, and structured rule inputs. The solution analyzes rule features, applies special categories, and programmatically generates Vertex-ready XML based on configurable grouping strategies (Country, State, Jurisdiction, or Rule ID).",
     impact:
-      "Reduced single-person dependency and transformed content testing from selective, manual validation into a scalable, coverage-driven model. Test coverage increased significantly beyond prior ~1% levels, enabling validation of hundreds of rules per execution, while saving approximately 40 hours per month in test design effort. The solution materially improved consistency, maintainability, and reduced both technology and operational risk.",
+      "Reduced single-person dependency and transformed content testing from selective, manual validation into a scalable, coverage-driven model. Test coverage increased significantly beyond prior ~1% levels, enabling validation of hundreds of rules per execution, while saving about 40 hours a month (~500 a year) in test design effort, separate from the 50+ hours of manual review saved per release. The solution materially improved consistency, maintainability, and reduced both technology and operational risk.",
     impactPoints: [
       "Millions of scenario-level test records; coverage lifted from ~1% to a statistically defensible baseline; 50+ hours of manual review saved per release; edge cases and conflicting outcomes caught before release.",
     ],
@@ -489,22 +498,6 @@ export const RECENT_WORK: RecentWorkItem[] = [
     tag: "Process Automation",
   },
   {
-    title: "Shell Adjustment Rule Import Builder",
-    description: "Demoed a tool that generates rule import sheets for state shell adjustments",
-    tag: "Alteryx",
-  },
-  {
-    title: "Transaction Detail Reporting",
-    description: "Supported a customer request for transaction-level detail reporting",
-    tag: "Data / Reporting",
-  },
-  {
-    title: "Smart Categorization UAT",
-    description:
-      "Volunteered as a tester for a new AI product categorization quality-control feature",
-    tag: "AI \u00b7 UAT",
-  },
-  {
     title: "Time-Savings Metrics Design",
     description:
       "Documented how automation time savings are captured in the team\u2019s work tracking for dashboard reporting",
@@ -594,8 +587,16 @@ export const QUICK_WIN: QuickWin = {
 
 // ─── Leadership callout ("Leading at Every Scale") ───
 export const LEADERSHIP = {
-  title: "Leading at Every Scale",
+  title: "Leadership & Strategy",
   body: "I\u2019ve led three different teams over my career, each at a different stage of how Tax Research works. Between those roles I lead temporary project teams: people from Tax, Product, Engineering and Finance brought together to ship one automation or content change, then sent back to their home teams. Along the way I\u2019ve mentored 20+ analysts and researchers, some of whom now manage teams of their own.",
+  points: [
+    "Built and run the executive automation scorecard leadership uses to track automation projects, time saved and ROI[, and to prioritize [N] initiatives]",
+    "Defined how automation time savings are captured in the team\u2019s work tracking, so the scorecard reports real numbers rather than estimates",
+    "Set the AI traceability standard for tax research: every AI-assisted conclusion ties back to its primary source, with a human in the loop[, adopted by [teams]]",
+    "Shaped how leadership measures research content quality (CQI): argued for weighting rules by impact and warned against measures that reward the wrong behavior",
+    "Gave leadership a candid readiness assessment of an AI regulatory-intelligence platform for exemption certificate workflows[, which led to [decision]]",
+    "Co-wrote the team\u2019s executive summary on where Alteryx fits as AI tools mature, and planned the move of key Alteryx prototypes to maintainable Python",
+  ],
   stats: [
     { value: "3", label: "teams led" },
     { value: "5\u20136", label: "people per team" },

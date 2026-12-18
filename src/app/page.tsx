@@ -16,12 +16,12 @@ export default function Home() {
     <>
       <main id="main-content">
         <Hero />
-        <About />
-        <Experience />
+        <Impact />
         <Projects />
         <RecentWork />
+        <Experience />
         <Toolkit />
-        <Impact />
+        <About />
         <BeyondWork />
         <Contact />
       </main>

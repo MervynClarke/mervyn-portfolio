@@ -7,23 +7,6 @@ import { TOOLKIT, CERTIFICATIONS, EDUCATION } from "@/lib/data";
 
 const ease = [0.25, 0.1, 0.25, 1];
 
-function ProficiencyBar({ level }: { level: number }) {
-  return (
-    <div className="flex gap-1 mt-1">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <div
-          key={i}
-          className={`h-1.5 w-6 rounded-full transition-colors ${
-            i < level
-              ? "bg-tea-amber dark:bg-tea-amber-light"
-              : "bg-bamboo-light/50 dark:bg-deep-forest/60"
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
-
 export default function Toolkit() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
 
@@ -64,7 +47,6 @@ export default function Toolkit() {
                         {tool.name}
                       </span>
                     </div>
-                    <ProficiencyBar level={tool.proficiency} />
                     <p className="mt-1 text-xs font-sans text-charcoal/55 dark:text-ceramic-white/45 leading-relaxed">
                       {tool.context}
                     </p>
