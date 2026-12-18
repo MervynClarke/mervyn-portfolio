@@ -83,30 +83,13 @@ export default function Hero() {
         Tax Technology &amp; AI Transformation Leader
       </motion.p>
       <motion.p
-        className="mt-2 text-base md:text-lg font-display text-center text-tea-amber/80 dark:text-tea-amber-light/80 tracking-wider"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.15, duration: 0.7, ease }}
-      >
-        Proud Father &middot; Remote Data Craftsman &middot; AI-Powered Tax Automation
-      </motion.p>
-
-      <motion.div
-        className="text-center mt-6 space-y-2"
+        className="mt-6 max-w-2xl mx-auto text-center text-base md:text-lg font-sans text-charcoal/80 dark:text-ceramic-white/70"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.7, ease }}
       >
-        <p className="text-base md:text-lg font-sans text-charcoal/70 dark:text-ceramic-white/60">
-          Principal Advisor, Tax Research &ndash; Tax Research Technology &middot; Vertex Inc. &middot; Nottingham, PA
-        </p>
-        <p className="max-w-2xl mx-auto text-base md:text-lg font-sans text-charcoal/80 dark:text-ceramic-white/70">
-          12 years in indirect tax on both sides of the Vertex engine: implementing it in-house, then shaping the content inside it.
-        </p>
-        <p className="text-base md:text-lg font-display italic text-clay-warm dark:text-bamboo-light">
-          &ldquo;Making complex things clear, one workflow at a time.&rdquo;
-        </p>
-      </motion.div>
+        12 years in indirect tax on both sides of the Vertex engine: implementing it in-house, then shaping the content inside it.
+      </motion.p>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-16 max-w-4xl w-full">
         {THREE_CUPS.map((cup, i) => (
