@@ -594,8 +594,16 @@ export const QUICK_WIN: QuickWin = {
 
 // ─── Leadership callout ("Leading at Every Scale") ───
 export const LEADERSHIP = {
-  title: "Leading at Every Scale",
+  title: "Leadership & Strategy",
   body: "I\u2019ve led three different teams over my career, each at a different stage of how Tax Research works. Between those roles I lead temporary project teams: people from Tax, Product, Engineering and Finance brought together to ship one automation or content change, then sent back to their home teams. Along the way I\u2019ve mentored 20+ analysts and researchers, some of whom now manage teams of their own.",
+  points: [
+    "Built and run the executive automation scorecard leadership uses to track automation projects, time saved and ROI",
+    "Defined how automation time savings are captured in the team\u2019s work tracking, so the scorecard reports real numbers rather than estimates",
+    "Set the AI traceability standard for tax research: every AI-assisted conclusion ties back to its primary source, with a human in the loop",
+    "Shaped how leadership measures research content quality (CQI): argued for weighting rules by impact and warned against measures that reward the wrong behavior",
+    "Gave leadership a candid readiness assessment of an AI regulatory-intelligence platform for exemption certificate workflows",
+    "Co-wrote the team\u2019s executive summary on where Alteryx fits as AI tools mature, and planned the move of key Alteryx prototypes to maintainable Python",
+  ],
   stats: [
     { value: "3", label: "teams led" },
     { value: "5\u20136", label: "people per team" },

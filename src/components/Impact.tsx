@@ -66,6 +66,11 @@ export default function Impact() {
           <p className="mt-4 font-sans text-base md:text-lg text-bamboo-light/80 leading-relaxed">
             {LEADERSHIP.body}
           </p>
+          <ul className="mt-6 space-y-3 font-sans text-sm md:text-base text-bamboo-light/80 leading-relaxed list-disc pl-5 marker:text-tea-amber-light">
+            {LEADERSHIP.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
           <div className="mt-6 flex flex-wrap justify-center gap-x-10 gap-y-4">
             {LEADERSHIP.stats.map((s) => (
               <div key={s.label} className="text-center">
