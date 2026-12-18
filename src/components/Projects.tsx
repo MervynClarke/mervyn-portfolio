@@ -22,8 +22,9 @@ function ProjectCard({
   return (
     <motion.div
       ref={ref}
+      id={project.anchorId}
       layout
-      className="rounded-2xl border border-bamboo-light/40 dark:border-deep-forest/50
+      className="scroll-mt-24 rounded-2xl border border-bamboo-light/40 dark:border-deep-forest/50
                  bg-white dark:bg-dark-card overflow-hidden
                  hover:shadow-lg hover:shadow-tea-amber/10 dark:hover:shadow-tea-amber/5
                  transition-shadow duration-300"
@@ -45,10 +46,12 @@ function ProjectCard({
           </div>
         </div>
 
-        {/* Collapsed: short snippet */}
-        <p className="mt-4 text-sm font-sans text-charcoal/70 dark:text-ceramic-white/60 leading-relaxed line-clamp-2">
-          {project.problem}
-        </p>
+        {/* Collapsed: short teaser. Hidden once expanded, where the full Problem block takes over. */}
+        {!open && (
+          <p className="mt-4 text-sm font-sans text-charcoal/70 dark:text-ceramic-white/60 leading-relaxed line-clamp-2">
+            {project.summary ?? project.problem}
+          </p>
+        )}
 
         {/* Expanded Details */}
         <AnimatePresence>
@@ -71,20 +74,88 @@ function ProjectCard({
                 </div>
                 <div>
                   <h4 className="text-xs font-mono uppercase tracking-wider text-tea-amber dark:text-tea-amber-light mb-2">
-                    Approach
+                    {project.approachLabel ?? "Approach"}
                   </h4>
-                  <p className="text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed">
-                    {project.approach}
-                  </p>
+                  {project.approach && (
+                    <p className="text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed">
+                      {project.approach}
+                    </p>
+                  )}
+                  {project.approachPoints && (
+                    <ul className={`${project.approach ? "mt-3 " : ""}space-y-2`}>
+                      {project.approachPoints.map((point, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed"
+                        >
+                          <span className="text-tea-amber dark:text-tea-amber-light mt-0.5 shrink-0">
+                            &#x2022;
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <div>
                   <h4 className="text-xs font-mono uppercase tracking-wider text-tea-amber dark:text-tea-amber-light mb-2">
                     Impact
                   </h4>
-                  <p className="text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed">
-                    {project.impact}
-                  </p>
+                  {project.impact && (
+                    <p className="text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed">
+                      {project.impact}
+                    </p>
+                  )}
+                  {project.impactPoints && (
+                    <ul className={`${project.impact ? "mt-3 " : ""}space-y-2`}>
+                      {project.impactPoints.map((point, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed"
+                        >
+                          <span className="text-tea-amber dark:text-tea-amber-light mt-0.5 shrink-0">
+                            &#x2022;
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
+                {project.update && (
+                  <div>
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-tea-amber dark:text-tea-amber-light mb-2">
+                      {project.update.title}
+                    </h4>
+                    {project.update.points && (
+                      <ul className="space-y-2">
+                        {project.update.points.map((point, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2 text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed"
+                          >
+                            <span className="text-tea-amber dark:text-tea-amber-light mt-0.5 shrink-0">
+                              &#x2022;
+                            </span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {project.update.seeAlso && (
+                      <p className="mt-2 text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70">
+                        See also:{" "}
+                        <a
+                          href={project.update.seeAlso.href}
+                          className="font-medium text-tea-amber dark:text-tea-amber-light hover:underline"
+                        >
+                          {project.update.seeAlso.label}
+                        </a>
+                        .
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Tech Stack */}

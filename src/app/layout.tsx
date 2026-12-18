@@ -22,9 +22,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mervyn Clarke Jr. \u2014 Data Craftsman, Tax Technology Analyst, Builder",
+  title: "Mervyn Clarke Jr. \u2014 Data Craftsman, Tax Research Advisor, Builder",
   description:
-    "Portfolio of Mervyn Clarke Jr. \u2014 Senior Lead Tax Solutions Analyst specializing in AI-enabled automation, Power BI, Alteryx, and enterprise workflow modernization. Proud father, tea enthusiast, Penn State alum.",
+    "Portfolio of Mervyn Clarke Jr. \u2014 Principal Advisor, Tax Research, specializing in AI-enabled automation, Power BI, Alteryx, and enterprise workflow modernization. Proud father, tea enthusiast, Penn State alum.",
   openGraph: {
     title: "Mervyn Clarke Jr. \u2014 Data Craftsman",
     description:

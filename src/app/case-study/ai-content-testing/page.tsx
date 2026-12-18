@@ -92,6 +92,25 @@ const ARTIFACTS = [
   },
 ];
 
+const EVOLUTION_2026 = [
+  {
+    title: "Customer-scenario XML workflow:",
+    text: "added support for all 100 flex code fields and 50 numeric flex fields, plus the option to force a transaction type (sale, lease or rental). Testers can now copy real customer scenarios exactly.",
+  },
+  {
+    title: "Jurisdiction lookup app (Alteryx):",
+    text: "a self-service app that looks up the tax area ID for each jurisdiction straight from the content database. It is an input to the XML builder macro, so brand-new jurisdictions (such as a new special district taking effect mid-year) get picked up right away. Users no longer have to ask for manual lookups.",
+  },
+  {
+    title: "Validated against live changes:",
+    text: "confirmed end to end with a newly created district, from the new-jurisdiction report all the way to a generated XML test case.",
+  },
+  {
+    title: "Next:",
+    text: "scheduling the workflow so it runs on its own.",
+  },
+];
+
 const TRANSFERABLE_SKILLS = [
   "AI-Assisted Workflow Automation",
   "Tax Engine Test Strategy & Design",
@@ -631,6 +650,36 @@ export default function CaseStudyAIContentTesting() {
                 <span className="mt-1.5 h-2 w-2 rounded-full bg-tea-amber dark:bg-tea-amber-light shrink-0" />
                 <span className="text-sm font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed">
                   {item}
+                </span>
+              </motion.li>
+            ))}
+          </ul>
+        </motion.section>
+
+        <div className="my-12 border-t border-bamboo-light/50 dark:border-deep-forest/60" />
+
+        {/* ─── 2026 EVOLUTION ─── */}
+        <motion.section
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={staggerContainer}
+        >
+          <motion.h2
+            variants={fadeUp}
+            className="font-display text-2xl font-semibold text-charcoal dark:text-ceramic-white mb-6"
+          >
+            2026 Evolution
+          </motion.h2>
+          <ul className="space-y-4">
+            {EVOLUTION_2026.map((item, i) => (
+              <motion.li key={i} variants={fadeUp} className="flex items-start gap-3">
+                <span className="mt-1.5 h-2 w-2 rounded-full bg-tea-amber dark:bg-tea-amber-light shrink-0" />
+                <span className="text-base font-sans text-charcoal/80 dark:text-ceramic-white/70 leading-relaxed">
+                  <span className="font-semibold text-charcoal dark:text-ceramic-white">
+                    {item.title}
+                  </span>{" "}
+                  {item.text}
                 </span>
               </motion.li>
             ))}

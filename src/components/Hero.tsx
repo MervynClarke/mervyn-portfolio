@@ -80,7 +80,7 @@ export default function Hero() {
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 1.1, duration: 0.7, ease }}
 >
-  Proud Father &middot; Remote Data Craftsman &middot; AI Explorer
+  Proud Father &middot; Remote Data Craftsman &middot; AI-Powered Tax Automation
 </motion.p>
 
       <motion.div
@@ -90,7 +90,7 @@ export default function Hero() {
         transition={{ delay: 1.2, duration: 0.7, ease }}
       >
         <p className="text-base md:text-lg font-sans text-charcoal/70 dark:text-ceramic-white/60">
-          Senior Lead Tax Solutions Analyst &middot; Vertex Inc. &middot; Nottingham, PA
+          Principal Advisor, Tax Research &ndash; Tax Research Technology &middot; Vertex Inc. &middot; Nottingham, PA
         </p>
         <p className="text-base md:text-lg font-display italic text-clay-warm dark:text-bamboo-light">
           &ldquo;Making complex things clear, one workflow at a time.&rdquo;

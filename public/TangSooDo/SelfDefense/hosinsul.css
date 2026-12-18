@@ -1,0 +1,170 @@
+/* Ho Sin Sul viewer — styling matched to the Tang Soo Do terminology tool. */
+:root{
+  --radius:16px;
+  --bg:#eef0f3; --card:#ffffff; --card-2:#eef0f4;
+  --ink:#1a1c20; --muted:#6b7280; --line:#e2e5ea;
+  --shadow:0 4px 16px rgba(0,0,0,.10);
+  --hero:#15171c; --hero-ink:#ffffff;
+  --accent:#c0341d;                 /* self-defense red, close to Red Belt */
+  --ok-bg:#e7f6ec; --ok-bd:#137a3a; --ok-tx:#0f5f2e;
+  --warn-bg:#fff4e0; --warn-bd:#d98a1a; --warn-tx:#7a5410;
+  --viewport-bg:#dfe3e8;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0f1216; --card:#1b1f27; --card-2:#2a2f38;
+  --ink:#e9ebef; --muted:#9aa2ad; --line:#2c323c;
+  --shadow:0 6px 20px rgba(0,0,0,.5);
+  --hero:#05070a; --hero-ink:#ffffff;
+  --accent:#f2565b;
+  --ok-bg:#12321f; --ok-bd:#33a866; --ok-tx:#84e2a8;
+  --warn-bg:#2a2210; --warn-bd:#c79433; --warn-tx:#f0d38a;
+  --viewport-bg:#141922;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.45;
+  transition:background .2s ease, color .2s ease;
+  display:flex; flex-direction:column; min-height:100vh;
+}
+button{font-family:inherit}
+
+/* ---------------- header ---------------- */
+.hero{
+  position:relative; background:
+    radial-gradient(120% 140% at 82% -20%, rgba(255,255,255,.10), transparent 60%),
+    var(--hero);
+  color:var(--hero-ink); padding:16px 18px 16px; box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.hero .home{display:inline-block;color:var(--hero-ink);text-decoration:none;font-size:13px;opacity:.85;margin-bottom:4px}
+.hero .home:active{opacity:.6}
+.hero h1{margin:0;font-size:22px;letter-spacing:.2px}
+.hero .sub{margin:3px 0 0;font-size:13px;opacity:.8}
+.theme-toggle{
+  position:absolute;top:14px;right:14px;width:40px;height:40px;border:none;border-radius:50%;
+  cursor:pointer;font-size:18px;line-height:1;background:rgba(255,255,255,.16);
+  color:var(--hero-ink);display:flex;align-items:center;justify-content:center;z-index:3}
+.theme-toggle:active{transform:scale(.93)}
+
+/* ---------------- layout ---------------- */
+.app{
+  flex:1; display:grid; gap:12px; padding:12px;
+  grid-template-columns:280px 1fr 260px;
+  grid-template-areas:"rail stage steps";
+  max-width:1400px; width:100%; margin:0 auto; min-height:0;
+}
+@media(max-width:1080px){
+  .app{grid-template-columns:1fr;grid-template-areas:"stage" "steps" "rail";}
+  .rail{max-height:none}
+}
+.rail{grid-area:rail; overflow:auto; -webkit-overflow-scrolling:touch}
+.stage{grid-area:stage; display:flex; flex-direction:column; min-width:0}
+.steps{grid-area:steps; overflow:auto}
+
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+.panel h2{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* ---------------- filters ---------------- */
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-row .lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;width:100%}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.view-toggle{display:flex;gap:6px;margin-bottom:10px}
+.view-toggle .chip{flex:1;text-align:center}
+
+/* ---------------- technique list ---------------- */
+.rank-group{margin-bottom:14px}
+.rank-head{display:flex;align-items:center;gap:8px;margin:6px 2px 6px}
+.rank-head .swatch{display:inline-flex;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.rank-head .swatch span{width:10px;display:block}
+.rank-head .rk{font-size:12px;font-weight:800;color:var(--ink)}
+.rank-head .bl{font-size:11px;color:var(--muted)}
+.group-title{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);margin:2px 2px 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tech{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  background:var(--card-2);border:1px solid transparent;border-radius:10px;
+  padding:9px 10px;margin:4px 0;cursor:pointer;color:var(--ink);font-size:14px}
+.tech:hover{border-color:var(--line)}
+.tech.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.tech .nm{flex:1;font-weight:600}
+.tech.unanimated{opacity:.55}
+.tech .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.tech .dot.animated{background:var(--ok-bd)}
+.tech .dot.placeholder{background:var(--warn-bd)}
+.tech .dot.empty{background:var(--muted);opacity:.5}
+.tech .badge-solo{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line);
+  border-radius:5px;padding:1px 4px}
+
+/* ---------------- viewport ---------------- */
+.viewport-wrap{position:relative;flex:1;min-height:340px;border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);background:var(--viewport-bg)}
+#viewport{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#refcanvas-holder{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#refcanvas-holder img,#refcanvas-holder video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.badge{
+  position:absolute;top:10px;left:10px;right:10px;z-index:2;
+  background:var(--warn-bg);color:var(--warn-tx);border:1px solid var(--warn-bd);
+  border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;
+  box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.badge.hidden{display:none}
+.cam-presets{position:absolute;bottom:10px;left:10px;z-index:2;display:flex;gap:5px;flex-wrap:wrap}
+.cam-presets button{
+  border:none;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;
+  background:rgba(20,22,26,.62);color:#fff;backdrop-filter:blur(2px)}
+.cam-presets button:active{transform:scale(.95)}
+.view-toggles{position:absolute;bottom:10px;right:10px;z-index:2;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+.view-toggles button{
+  border:none;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:700;cursor:pointer;
+  background:rgba(20,22,26,.55);color:#fff}
+.view-toggles button.on{background:var(--accent)}
+
+/* ---------------- transport ---------------- */
+.transport{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:10px 12px;margin-top:12px}
+.transport .row{display:flex;align-items:center;gap:8px}
+.transport .row+.row{margin-top:8px}
+.tbtn{border:none;border-radius:10px;background:var(--card-2);color:var(--ink);
+  width:44px;height:40px;font-size:17px;cursor:pointer}
+.tbtn:active{transform:scale(.95)}
+.tbtn.play{background:var(--accent);color:#fff;width:52px}
+#scrub{flex:1;accent-color:var(--accent)}
+.time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:74px;text-align:right}
+.seg{display:inline-flex;background:var(--card-2);border-radius:9px;padding:2px}
+.seg button{border:none;background:transparent;padding:6px 9px;border-radius:7px;font-size:12.5px;
+  font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink);cursor:pointer}
+
+/* ---------------- steps ---------------- */
+.step{background:var(--card-2);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;
+  font-size:13.5px;border-left:4px solid transparent}
+.step .n{font-weight:800;color:var(--muted);margin-right:6px}
+.step.active{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.step .dur{font-size:11px;color:var(--muted);float:right}
+.tech-meta{font-size:12.5px;color:var(--muted);margin:2px 0 10px;line-height:1.5}
+.tech-meta .axis-tag{display:inline-block;background:var(--card-2);border-radius:6px;padding:2px 7px;
+  margin:2px 3px 0 0;font-weight:700;color:var(--ink);font-size:11px}
+.empty-note{color:var(--muted);font-size:13px;padding:18px 6px;text-align:center}
+
+/* ---------------- grammar matrix ---------------- */
+.grammar{overflow:auto}
+.grammar table{border-collapse:collapse;width:100%;font-size:12.5px}
+.grammar th,.grammar td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.grammar th{background:var(--card-2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.grammar td .g-t{display:block;color:var(--ink);font-weight:600;cursor:pointer}
+.grammar td .g-t:hover{color:var(--accent)}
+.grammar .g-rank{font-size:10px;color:var(--muted)}
+
+/* ---------------- footer disclaimer ---------------- */
+.disclaimer{background:var(--card);border-top:1px solid var(--line);color:var(--muted);
+  font-size:12px;text-align:center;padding:12px 16px;line-height:1.5}
+.disclaimer b{color:var(--ink)}
+
+.hidden{display:none !important}

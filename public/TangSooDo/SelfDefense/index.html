@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ho Sin Sul — Tang Soo Do Self-Defense</title>
+<script>
+  /* Resolve relative asset paths for the clean rewrite URL (merv.work/TangSooDo/SelfDefense)
+     while leaving file:// untouched. Must run before the CSS link + module script. */
+  (function(){
+    if (location.protocol === 'file:') return;
+    var p = location.pathname;
+    if (/\.[a-z0-9]+$/i.test(p)) return;      // already a real file
+    if (!p.endsWith('/')) p += '/';
+    var b = document.createElement('base'); b.href = p;
+    document.head.appendChild(b);
+  })();
+  /* Theme before first paint (shared key with the terminology tool). */
+  (function(){
+    var t='light';
+    try{ var s=localStorage.getItem('tsd-theme');
+      if(s) t=s; else if(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches) t='dark';
+    }catch(e){}
+    document.documentElement.setAttribute('data-theme',t);
+  })();
+</script>
+<link rel="stylesheet" href="hosinsul.css">
+</head>
+<body>
+<header class="hero">
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+  <a class="home" href="/TangSooDoTerms">&larr; Tang Soo Do</a>
+  <h1>Ho Sin Sul &mdash; Self-Defense</h1>
+  <div class="sub">3D technique reference &middot; San's Martial Arts curriculum</div>
+</header>
+
+<div class="app">
+  <!-- LEFT RAIL: filters + technique list / grammar -->
+  <aside class="rail panel">
+    <div class="view-toggle" id="view-toggle">
+      <button class="chip on" data-view="list">Techniques</button>
+      <button class="chip" data-view="grammar">Grammar</button>
+    </div>
+    <div id="filters" class="filters"></div>
+    <div id="tech-list"></div>
+    <div id="grammar-view" class="grammar hidden"></div>
+  </aside>
+
+  <!-- CENTER: 3D stage + transport -->
+  <main class="stage">
+    <div class="viewport-wrap" id="viewport-wrap">
+      <div id="refcanvas-holder"></div>
+      <canvas id="viewport"></canvas>
+      <div class="badge hidden" id="badge">⚠ Placeholder motion — not yet verified against instruction.</div>
+      <div class="cam-presets">
+        <button data-cam="front">Front</button>
+        <button data-cam="side">Side</button>
+        <button data-cam="rear">Rear</button>
+        <button data-cam="top">Top</button>
+        <button data-cam="threequarter">¾</button>
+      </div>
+      <div class="view-toggles">
+        <button data-toggle="mirror">Mirror</button>
+        <button data-toggle="hideAttacker">Hide Attacker</button>
+        <button data-toggle="anchors">Anchors</button>
+        <button data-toggle="skeleton">Skeleton</button>
+      </div>
+    </div>
+
+    <div class="transport" id="transport">
+      <div class="row">
+        <button class="tbtn" id="prev-kf" title="Previous keyframe">⏮</button>
+        <button class="tbtn play" id="play" title="Play/Pause">▶</button>
+        <button class="tbtn" id="next-kf" title="Next keyframe">⏭</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0">
+        <span class="time" id="time">0.00 / 0.00s</span>
+      </div>
+      <div class="row">
+        <span class="seg" id="speed-seg">
+          <button data-speed="0.25">0.25×</button>
+          <button data-speed="0.5">0.5×</button>
+          <button data-speed="1" class="on">1×</button>
+        </span>
+        <label class="chk"><input type="checkbox" id="loop" checked> Loop</label>
+        <span style="flex:1"></span>
+        <span class="time" id="kf-label">—</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT: steps -->
+  <aside class="steps panel">
+    <h2 id="steps-title">Steps</h2>
+    <div id="tech-meta" class="tech-meta"></div>
+    <div id="step-list"></div>
+  </aside>
+</div>
+
+<!-- Editor mount point (populated only when ?edit=1) -->
+<div id="editor-root"></div>
+
+<footer class="disclaimer">
+  <b>This is a memory aid for techniques already learned in class. It is not instruction.</b>
+  Verify everything with your instructor at San's Martial Arts.
+</footer>
+
+<script>
+/* theme toggle (shared 'tsd-theme' key) */
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  function paint(t){
+    document.documentElement.setAttribute('data-theme',t);
+    btn.textContent=(t==='dark')?'☀️':'🌙';
+    btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+    window.dispatchEvent(new CustomEvent('themechange',{detail:t}));
+  }
+  btn.onclick=function(){
+    var next=(document.documentElement.getAttribute('data-theme')==='dark')?'light':'dark';
+    paint(next); try{localStorage.setItem('tsd-theme',next);}catch(e){}
+  };
+  paint(document.documentElement.getAttribute('data-theme')||'light');
+})();
+</script>
+<script type="module" src="src/viewer.js"></script>
+</body>
+</html>

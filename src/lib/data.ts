@@ -60,13 +60,16 @@ export const EXPERIENCE: Experience[] = [
   {
     infusionNumber: 6,
     infusionTitle: "The Deepest Brew",
-    title: "Senior Lead Tax Solutions Analyst",
+    title: "Principal Advisor, Tax Research \u2013 Tax Research Technology",
     company: "Vertex Inc.",
     period: "July 2019 \u2013 Present",
     location: "King of Prussia, PA (Remote)",
     description:
       "This is where everything converges \u2014 accounting knowledge, data science, automation craft, and AI vision.",
     highlights: [
+      "Advise on content-quality measurement, cautioning against metrics that reward the wrong behaviors and pushing for the right stakeholders and data before anything is measured",
+      "Lead data work for exemption certificate products, turning raw content-update files into dashboards and customer-ready reports",
+      "Mentor teammates and interns in Power BI and automation",
       "Architected Alteryx workflows for XML test creation, reconciliations, and AI data provisioning",
       "Built Power BI dashboards for content management, issue tracking, and strategic planning",
       "Developed Power Automate workflows to streamline data ingestion and reduce manual input",
@@ -83,8 +86,11 @@ export const EXPERIENCE: Experience[] = [
       "Power BI",
       "Power Automate",
       "Copilot Studio",
+      "Claude",
       "Jira",
       "AI Agents",
+      "Data Strategy",
+      "Mentoring",
     ],
   },
   {
@@ -180,9 +186,21 @@ export const EXPERIENCE: Experience[] = [
 export interface Project {
   title: string;
   emoji: string;
+  /** Optional anchor id for the card, so other cards can link to it */
+  anchorId?: string;
+  /** Optional teaser shown on the collapsed card (defaults to the problem text) */
+  summary?: string;
   problem: string;
   approach: string;
+  /** Optional heading override for the approach block (default "Approach") */
+  approachLabel?: string;
+  /** Optional bullet list shown under the approach paragraph */
+  approachPoints?: string[];
   impact: string;
+  /** Optional bullet list shown under the impact paragraph */
+  impactPoints?: string[];
+  /** Optional dated addendum, e.g. "2026 Evolution" */
+  update?: { title: string; points: string[]; seeAlso?: { label: string; href: string } };
   stack: string[];
   category: string;
   pdfUrl?: string;
@@ -192,6 +210,52 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "Exemption Certificate Data Intelligence",
+    emoji: "\uD83D\uDCD1",
+    problem:
+      "Exemption certificate content lives inside raw content-update files: hundreds of forms, thousands of form fields, and different field conventions for older and newer forms. Product and customer-facing teams kept needing answers that the data couldn\u2019t easily give, like \u201Cwhich field on each form holds the certificate number, and which exemption type is it?\u201D Each request turned into a manual hunt.",
+    approach:
+      "I turned the content-update files into a data source people could reuse, then built the dashboards, reports, and tested configuration on top of it.",
+    approachLabel: "What I Built",
+    approachPoints: [
+      "Trend and health dashboards (Power BI): dashboards built directly from content-update data that show how exemption certificate content changes over time, plus a trend view for 2026.",
+      "Certificate-number field mapping report: a transformation that pulls each form\u2019s certificate-number field and exemption type from the content-update files. AI helped strip out unrelated fields. Where AI struggled on older forms, I handled those cases with rules.",
+      "Data-quality fixes found along the way: fixed upload-form issues and missing federal ID numbers, and flagged forms that were hidden by upload-only settings.",
+      "Customer-ready extracts: cleaned, tabbed reports that customer-facing teams could share directly, with any column they didn\u2019t need easy to remove.",
+      "Product configuration support: helped set up and test an \u201Cupload your own form\u201D option alongside standard forms in two states, based on an earlier pattern that already worked. I tested every change in a SQL sandbox before release.",
+    ],
+    impact: "",
+    impactPoints: [
+      "Turned a repeated manual hunt into a reusable data source for product and customer requests",
+      "Laid the groundwork for a planned enhancement that matches exemption reasons to valid jurisdictions",
+    ],
+    stack: ["Power BI", "SQL", "AI-Assisted Transformation", "Data Engineering"],
+    category: "Power BI \u00b7 Data Engineering \u00b7 Exemption Certificates",
+    caseStudyUrl: "/case-study/exemption-certificate-data",
+  },
+
+  {
+    title: "Content Quality Initiative (CQI)",
+    emoji: "\uD83C\uDFAF",
+    problem:
+      "Leadership wanted a way to measure the quality and value of tax research content. The hard part was choosing measures that reflect real customer value without pushing teams toward the wrong behavior.",
+    approach: "",
+    approachLabel: "What I Did",
+    approachPoints: [
+      "Rapid data pulls: used product knowledge and technical skills to pull large volumes of content data quickly so the initiative had real numbers to work from.",
+      "Measurement design guidance: argued for weighting taxability rules by impact. One rule can drive several tax determinations or govern many child categories, so counting rules alone is misleading.",
+      "Guarding against metric gaming: warned that rewarding high volumes of \u201Csimple rules\u201D would push teams back to duplicate rules for each transaction type. I recommended choosing measures carefully, bringing in the right stakeholders, and defining the behaviors we expect up front.",
+    ],
+    impact: "",
+    impactPoints: [
+      "Received peer recognition through the company\u2019s recognition program for \u201Cawesome work on the CQI project,\u201D specifically for using strong technical skills and product knowledge to pull large amounts of data quickly",
+    ],
+    stack: ["Data Analysis", "Measurement Strategy", "Content Governance"],
+    category: "Data Analysis \u00b7 Measurement Strategy \u00b7 Content Governance",
+    caseStudyUrl: "/case-study/content-quality-initiative",
+  },
+
+  {
     title: "AI-Enabled Content Testing Automation",
     emoji: "\uD83E\uDD16",
     problem:
@@ -200,9 +264,18 @@ export const PROJECTS: Project[] = [
       "Designed AI-assisted automation to generate and validate test transactions at scale. Migrated legacy, manual workflows into standardized tooling using Alteryx Designer, Copilot-assisted Python and SQL, and structured rule inputs. The solution analyzes rule features, applies special categories, and programmatically generates Vertex-ready XML based on configurable grouping strategies (Country, State, Jurisdiction, or Rule ID).",
     impact:
       "Reduced single-person dependency and transformed content testing from selective, manual validation into a scalable, coverage-driven model. Test coverage increased significantly beyond prior ~1% levels, enabling validation of hundreds of rules per execution, while saving approximately 40 hours per month in test design effort. The solution materially improved consistency, maintainability, and reduced both technology and operational risk.",
+    update: {
+      title: "2026 Evolution",
+      points: [
+        "Customer-scenario XML workflow: added support for all 100 flex code fields and 50 numeric flex fields, plus the option to force a transaction type (sale, lease or rental). Testers can now copy real customer scenarios exactly.",
+        "Jurisdiction lookup app (Alteryx): a self-service app that looks up the tax area ID for each jurisdiction straight from the content database. It is an input to the XML builder macro, so brand-new jurisdictions (such as a new special district taking effect mid-year) get picked up right away. Users no longer have to ask for manual lookups.",
+        "Validated against live changes: confirmed end to end with a newly created district, from the new-jurisdiction report all the way to a generated XML test case.",
+        "Next: scheduling the workflow so it runs on its own.",
+      ],
+    },
     stack: ["Alteryx Designer", "Python", "SQL", "Copilot"],
     category: "Automation · AI · Tax Research",
-    link: "/projects/ai-content-testing",
+    pdfUrl: "/Case_Study_AI_Enabled_Content_Testing_Automation.pdf",
     caseStudyUrl: "/case-study/ai-content-testing",
   },
 
@@ -215,8 +288,49 @@ export const PROJECTS: Project[] = [
       "Led automation of international compliance test case creation and verification. Designed scalable workflows across priority jurisdictions. Integrated AI-assisted logic and structured validation.",
     impact:
       "Reduced manual effort for international compliance validation. Enabled faster iteration and expansion of VVC coverage. Supported enterprise shift toward AI-led compliance.",
+    update: {
+      title: "2026 Update",
+      points: [
+        "Tested the Alteryx test-generation tool across about 5 countries, proving it works across jurisdictions before a wider rollout.",
+      ],
+      seeAlso: { label: "India HSN Taxability Matrix", href: "#india-hsn-taxability-matrix" },
+    },
     stack: ["Alteryx", "Python", "SQL", "AI-Assisted Validation"],
     category: "International Compliance · Automation",
+  },
+
+  {
+    title: "India HSN Taxability Matrix",
+    emoji: "\uD83D\uDDC2\uFE0F",
+    anchorId: "india-hsn-taxability-matrix",
+    summary:
+      "India\u2019s tax content grew fast as new HSN product categories were added. I built an Alteryx workflow that joins every India GST rule to the full HSN hierarchy and produces one IGST/CGST taxability matrix. It shows each category\u2019s rate, the conditions attached to it, and whether that rate is set directly or inherited.",
+    problem:
+      "India classifies goods for GST using a four-level HSN hierarchy: chapter, heading, sub-heading and India-specific tariff item. In 2026 the VAT research team added a large amount of new India HSN content, but there was no single view of how it fit together. Rates are often inherited from a parent level, the same code can carry several condition-based rates, IGST and CGST each need their own view, and rules sit across standard, lease and telecom content. Other countries already had a taxability matrix. India didn\u2019t.",
+    approach: "An Alteryx workflow with 400+ tools, organized into documented sections:",
+    approachLabel: "What I Built",
+    approachPoints: [
+      "Brought all the sources together: India GST rules from standard, lease and telecom content, the official HSN/SAC master lists, the internal category tree and the active HSN categories that have rules.",
+      "Rebuilt the HSN hierarchy from the codes themselves, labelling each code\u2019s level by its length and deriving its parent at every level.",
+      "Translated rule results into plain language (Taxable / Non-taxable / Exempt) with a readable \u201Crate combo\u201D for each rule.",
+      "Resolved inheritance level by level, keyed on HSN code and qualifying condition, labelling filled-in results as \u201CInherited.\u201D",
+      "Standardized qualifying conditions so matching rows line up.",
+      "Flagged coverage gaps at each level of the hierarchy.",
+      "Produced one matrix per tax (IGST and CGST), searchable by category ID, category range or HSN code.",
+      "Documented the workflow in place so content teams can rerun it after each content update.",
+    ],
+    impact: "",
+    impactPoints: [
+      "One reference view of India IGST and CGST taxability across the full HSN hierarchy, so researchers no longer trace categories one by one",
+      "Inherited rates are visible: every result is labelled as set directly or inherited",
+      "Repeatable after each content update",
+      "Covers all HSN codes and all Vertex item categories for India",
+      "A new capability: a matrix that didn\u2019t exist for India before",
+      "Positions the team for the move to HSN+, the next generation of India product classification",
+    ],
+    stack: ["Alteryx", "India GST (IGST/CGST)", "HSN Codes", "Category Hierarchies", "Data Engineering"],
+    category: "International Tax \u00b7 Alteryx Automation \u00b7 Content Validation",
+    caseStudyUrl: "/case-study/india-hsn-taxability-matrix",
   },
 
   {
@@ -230,7 +344,7 @@ export const PROJECTS: Project[] = [
       "Reduced reconciliation time from 20 hours a month to under 1 minute a month. Scaled across multiple phases of Alabama Manufacturing and Farming cleanup covering 800+ rules and dozens of categories. Improved accuracy and gave analysts confidence in rate integrity before customer-facing releases.",
     stack: ["Alteryx Designer", "Web Scraping", "Excel/CSV I/O", "Tax Rate Analysis"],
     category: "Process Automation · Tax Reconciliation · Data Engineering",
-    pdfUrl: "",
+    pdfUrl: "/Case_Study_Alabama_Category_Reconciliation.pdf",
     caseStudyUrl: "/case-study/alabama-reconciliation",
   },
 
@@ -273,6 +387,61 @@ export const PROJECTS: Project[] = [
     category: "Tax Automation · Financial Recovery · Process Engineering",
     pdfUrl: "/Case_Study_330K_Tax_Reversal.pdf",
     caseStudyUrl: "/case-study/330k-tax-reversal",
+  },
+];
+
+// ─── Recent Work (May–Nov 2026) ───
+export interface RecentWorkItem {
+  title: string;
+  description: string;
+  tag: string;
+}
+
+export const RECENT_WORK: RecentWorkItem[] = [
+  {
+    title: "Telecom Tax Automation",
+    description:
+      "Planning an automation for telecom-specific tax types and hold rules with a cross-functional team",
+    tag: "Automation",
+  },
+  {
+    title: "Executive Automation Scorecard (refresh)",
+    description:
+      "A leaner, SharePoint-sourced version of the executive scorecard tracking automation projects and time saved",
+    tag: "Power BI",
+  },
+  {
+    title: "Rule ID Mapping Report",
+    description: "A Power BI report that maps legacy rule IDs to standard rule IDs",
+    tag: "Power BI",
+  },
+  {
+    title: "Compliance Checklist Automation",
+    description:
+      "Replacing manual follow-ups and monthly screenshot reports for a recurring compliance checklist with an automated process",
+    tag: "Process Automation",
+  },
+  {
+    title: "Shell Adjustment Rule Import Builder",
+    description: "Demoed a tool that generates rule import sheets for state shell adjustments",
+    tag: "Alteryx",
+  },
+  {
+    title: "Transaction Detail Reporting",
+    description: "Supported a customer request for transaction-level detail reporting",
+    tag: "Data / Reporting",
+  },
+  {
+    title: "Smart Categorization UAT",
+    description:
+      "Volunteered as a tester for a new AI product categorization quality-control feature",
+    tag: "AI \u00b7 UAT",
+  },
+  {
+    title: "Time-Savings Metrics Design",
+    description:
+      "Documented how automation time savings are captured in the team\u2019s work tracking for dashboard reporting",
+    tag: "Measurement",
   },
 ];
 
@@ -356,6 +525,11 @@ export const TOOLKIT: ToolCategory[] = [
         proficiency: 4,
         context: "Agent design \u2014 jurisdictional lookup, research archive",
       },
+      {
+        name: "Claude",
+        proficiency: 4,
+        context: "AI-assisted analysis, coding, and agent workflows",
+      },
     ],
   },
   {
@@ -389,6 +563,11 @@ export interface Certification {
 }
 
 export const CERTIFICATIONS: Certification[] = [
+  {
+    name: "Claude Certified Associate \u2013 Foundations",
+    issuer: "Anthropic",
+    year: "Valid Oct 2026 \u2013 Oct 2027",
+  },
   { name: "Project Management Professional (PMP)", issuer: "PMI", year: "2022" },
   { name: "Lean Six Sigma Black Belt", issuer: "\u2014", year: "2023" },
   { name: "Alteryx Designer Advanced Certification", issuer: "Alteryx", year: "2020" },
@@ -453,6 +632,11 @@ export const BEYOND_WORK: BeyondItem[] = [
     body: "In college, I didn\u2019t just drink tea \u2014 I ran the tea house. As Director of Tea House Operations at Penn State\u2019s Gong Fu Cha Club, I redesigned their accounting system, tracked inventory, and grew the community. Gong Fu Cha taught me that the best results come from patience, precision, and paying attention to what most people overlook. That lesson shows up in every workflow I build.",
   },
   {
+    emoji: "\uD83C\uDF31",
+    title: "Mentoring & Learning in Public",
+    body: "I coached a Tax Solutions intern through building their first Power BI reports, rebuilding real taxability and product-categorization views from scratch. In 2026 I also attended Alteryx Inspire and co-wrote my team\u2019s executive summary on where Alteryx fits as AI tools mature, and I followed Microsoft Build, Snowflake and Alteryx release sessions along the way.",
+  },
+  {
     emoji: "\u267B\uFE0F",
     title: "Sustainability & Natural Building",
     body: "I earned a Certificate in Sustainability Leadership from Thomas Jefferson University because I believe the systems we build should serve the long term \u2014 not just the next quarter. I\u2019m also drawn to natural building \u2014 earthen construction, cob, timber frame \u2014 the idea that you can build something lasting and beautiful with what the earth provides. Sustainability isn\u2019t just environmental for me; it\u2019s about building processes, homes, teams, and tools that endure.",
@@ -475,7 +659,7 @@ export const BEYOND_WORK: BeyondItem[] = [
   {
     emoji: "\uD83E\uDD4B",
     title: "Movement & Game Day",
-    body: "I\u2019m an active Tang Soo Do practitioner \u2014 it keeps me sharp, helps me age gracefully, and gives me something to share with my boys as they grow. Beyond the dojang, you\u2019ll find me locked into basketball and football. Competition and discipline go hand in hand.",
+    body: "I\u2019m an active Tang Soo Do practitioner \u2014 it keeps me sharp, helps me age gracefully, and gives me something to share with my boys as they grow. Beyond the dojang, you\u2019ll find me locked into basketball and football. Competition and discipline go hand in hand \u2014 I even took 3rd place in a company-wide spring walking challenge this year.",
   },
 ];
 

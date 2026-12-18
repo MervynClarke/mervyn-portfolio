@@ -25,6 +25,8 @@ const nextConfig = {
       })),
       // License Plate Game -> self-contained static file in /public/LPGame/
       { source: "/LPGame", destination: "/LPGame/index.html" },
+      // Ho Sin Sul 3D self-defense viewer -> static app in /public/TangSooDo/SelfDefense/
+      { source: "/TangSooDo/SelfDefense", destination: "/TangSooDo/SelfDefense/index.html" },
     ];
   },
 };
