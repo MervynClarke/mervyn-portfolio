@@ -19,7 +19,7 @@ export interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { display: "10+", label: "Years in Tax Tech", numericValue: 10, suffix: "+" },
+  { display: "12+", label: "Years in Indirect Tax", numericValue: 12, suffix: "+" },
   {
     display: "$330K+",
     label: "Highest Tax Recovered via Automation",
@@ -35,11 +35,16 @@ export const STATS: Stat[] = [
   },
   { display: "60+", label: "Docs \u2192 1 AI Agent", numericValue: 60, suffix: "+" },
   {
-    display: "10,000+",
-    label: "Hours Saved via Automation",
-    numericValue: 10000,
-    prefix: "",
-    suffix: "Hrs",
+    display: "50+",
+    label: "Hours of Manual Review Saved per Release",
+    numericValue: 50,
+    suffix: "+",
+  },
+  { display: "20+", label: "Professionals Mentored", numericValue: 20, suffix: "+" },
+  {
+    display: "244",
+    label: "Exemption Certificates Maintained",
+    numericValue: 244,
   },
 ];
 
@@ -54,43 +59,51 @@ export interface Experience {
   description: string;
   highlights: string[];
   tags: string[];
+  /** Optional role progression within one company, newest first */
+  ladder?: { title: string; period?: string }[];
+  /** Optional caption shown under the ladder */
+  ladderCaption?: string;
 }
 
 export const EXPERIENCE: Experience[] = [
   {
     infusionNumber: 6,
     infusionTitle: "The Deepest Brew",
-    title: "Principal Advisor, Tax Research \u2013 Tax Research Technology",
+    title: "Principal Advisor, Tax Research",
     company: "Vertex Inc.",
     period: "July 2019 \u2013 Present",
     location: "King of Prussia, PA (Remote)",
     description:
       "This is where everything converges \u2014 accounting knowledge, data science, automation craft, and AI vision.",
+    ladder: [
+      { title: "Principal Advisor, Tax Research", period: "October 2026 \u2013 Present" },
+      { title: "Senior Lead Tax Solutions Analyst" },
+      { title: "Tax Solutions Analyst, Principal I" },
+      { title: "Tax Solutions Analyst IV" },
+      { title: "Tax Technology Analyst II" },
+    ],
+    ladderCaption: "Five roles in seven years.",
     highlights: [
-      "Advise on content-quality measurement, cautioning against metrics that reward the wrong behaviors and pushing for the right stakeholders and data before anything is measured",
-      "Lead data work for exemption certificate products, turning raw content-update files into dashboards and customer-ready reports",
-      "Mentor teammates and interns in Power BI and automation",
-      "Architected Alteryx workflows for XML test creation, reconciliations, and AI data provisioning",
-      "Built Power BI dashboards for content management, issue tracking, and strategic planning",
-      "Developed Power Automate workflows to streamline data ingestion and reduce manual input",
-      "Web scraped government PDFs with Python to reconcile internal rules and monitor regulatory changes",
-      "Led cross-functional teams across Leasing, Food, Lodging, Manufacturing, Environmental Fees, Returns",
-      "Audited and maintained 2,000+ taxability categories and exemption certificate content (US & Canada)",
-      "Collaborated with international teams to document workflows and release solutions",
-      "Delivered curated insights and impact measurement for executive reviews and business rhythms",
+      "Partner with Product and Engineering leadership to turn US state and local sales and use tax research into taxability rules and tax determination logic, extending coverage to Canada and a growing set of VAT/GST jurisdictions",
+      "Lead exemption certificate content across US and Canadian jurisdictions: a library of 244 unique certificates, exemption reasons mapped to tax-engine reason codes for accurate returns, and content health tracked in Power BI. Subject-matter expert shaping an AI-driven certificate update tool",
+      "Built AI-assisted research workflows with Copilot Studio agents. 60+ source documents are consolidated into one agent for authority lookup and legislative change monitoring, with a traceability standard that ties every AI-assisted conclusion to its primary source",
+      "Designed automated regression and QA frameworks that generate millions of scenario-level test records. They lifted validation coverage from ~1% manual spot-sampling to a statistically defensible baseline and save 50+ hours of manual review per release",
+      "Built Alteryx, SQL and Python pipelines that turn unstructured primary authority (statutes, government publications, taxing-authority websites) into normalized, queryable tax content",
+      "Led three different teams of 5\u20136 professionals at different points in my Vertex career, and regularly lead temporary cross-functional project teams pulled together for automation and content initiatives",
+      "Ran intake and delivery planning as Agile Coach, and set documentation standards and reusable playbooks",
+      "Mentored 20+ analysts and researchers, including mentees who went on to manager roles",
     ],
     tags: [
       "Alteryx",
       "Python",
       "SQL",
       "Power BI",
-      "Power Automate",
-      "Copilot Studio",
+      "Tableau",
       "Claude",
+      "Copilot Studio",
+      "Power Automate",
       "Jira",
-      "AI Agents",
-      "Data Strategy",
-      "Mentoring",
+      "REST APIs",
     ],
   },
   {
@@ -107,6 +120,9 @@ export const EXPERIENCE: Experience[] = [
       "Supported 20+ UAT events with script creation and tax department collaboration",
       "Partnered with Finance and IT to plan, test, and deploy solutions to production",
       "Mentored and cross-trained incoming team members and project teams",
+      "Implemented and administered Vertex in-house for an equipment leasing and finance business, owning sales and use tax configuration and product taxability mappings",
+      "Diagnosed systematic posting errors across a multi-million-record transaction dataset and built the automated fix that recovered $330,000+",
+      "Translated tax requirements into functional requirements and production configuration; defined data standards and acceptance criteria",
     ],
     tags: ["Vertex O Series", "Batch Automation", "UAT", "Mentoring"],
   },
@@ -227,6 +243,8 @@ export const PROJECTS: Project[] = [
     impact: "",
     impactPoints: [
       "Turned a repeated manual hunt into a reusable data source for product and customer requests",
+      "Covers a library of 244 unique exemption certificates across US and Canadian jurisdictions",
+      "Mapped exemption reasons to tax-engine reason codes so returns report correctly",
       "Laid the groundwork for a planned enhancement that matches exemption reasons to valid jurisdictions",
     ],
     stack: ["Power BI", "SQL", "AI-Assisted Transformation", "Data Engineering"],
@@ -264,6 +282,9 @@ export const PROJECTS: Project[] = [
       "Designed AI-assisted automation to generate and validate test transactions at scale. Migrated legacy, manual workflows into standardized tooling using Alteryx Designer, Copilot-assisted Python and SQL, and structured rule inputs. The solution analyzes rule features, applies special categories, and programmatically generates Vertex-ready XML based on configurable grouping strategies (Country, State, Jurisdiction, or Rule ID).",
     impact:
       "Reduced single-person dependency and transformed content testing from selective, manual validation into a scalable, coverage-driven model. Test coverage increased significantly beyond prior ~1% levels, enabling validation of hundreds of rules per execution, while saving approximately 40 hours per month in test design effort. The solution materially improved consistency, maintainability, and reduced both technology and operational risk.",
+    impactPoints: [
+      "Millions of scenario-level test records; coverage lifted from ~1% to a statistically defensible baseline; 50+ hours of manual review saved per release; edge cases and conflicting outcomes caught before release.",
+    ],
     update: {
       title: "2026 Evolution",
       points: [
@@ -280,23 +301,40 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    title: "International Compliance Test Case Automation",
+    title: "International VAT Test Data Automation",
     emoji: "\uD83C\uDF0D",
+    anchorId: "international-vat-test-data-automation",
+    summary:
+      "VAT return testing depended on one expert running a manual process of more than ten steps. I built a three-stage Alteryx app that generates import-ready test transactions for any selected country and return. I then planned its rebuild as a maintainable Python tool, using AI-assisted development.",
     problem:
-      "International VAT compliance (VVC) requires scalable validation across multiple jurisdictions with frequent regulatory change.",
+      "To confirm that every line of a VAT return fills correctly, the VAT Compliance team imports synthetic test transactions into the returns product. Creating those transactions was a bottleneck: one person ran the process, and everyone else waited for them to be available. It took more than ten steps across SQL scripts and manual corrections, and was partly undocumented. A full run could take about 10 hours including overnight jobs, with 3 to 4 hours of hands-on work. The request listed 22 affected users and a daily need, an estimated ~600 hours a year, or about half of one full-time role.",
     approach:
-      "Led automation of international compliance test case creation and verification. Designed scalable workflows across priority jurisdictions. Integrated AI-assisted logic and structured validation.",
-    impact:
-      "Reduced manual effort for international compliance validation. Enabled faster iteration and expansion of VVC coverage. Supported enterprise shift toward AI-led compliance.",
+      "A three-stage Alteryx analytic app (~900 tools), published for self-service use. The output is one import-ready CSV per return, in the format the business already used.",
+    approachLabel: "What I Built",
+    approachPoints: [
+      "Jurisdiction selection: users pick a returns database, a content-details report (or regenerate it on the spot) and one or more countries. The app caches the reference tables and builds the list of supported returns.",
+      "Return selection: users pick returns. The app unpacks them, attaches form IDs and builds the list of return line codes.",
+      "Test-data generation: creates one synthetic transaction for every line code and tax code combination, with the correct rate lookup (falling back to the standard rate), exempt and zero-rated handling, randomized basis amounts with tax calculated to the cent, purchase vs. sales and goods vs. services logic, paired cross-border sister transactions, usage categories parsed from free-text content, and customer/vendor partner data and recoverability (random or fixed).",
+      "Iterated with the business: four rounds of updates between late 2025 and mid-2026 added an interactive interface, country and return filters, editable customer and vendor data, line-code selection, recoverability options and on-demand report regeneration.",
+    ],
+    impact: "",
+    impactPoints: [
+      "Five countries\u2019 returns imported without errors: T\u00FCrkiye, Latvia, France, Hungary and Japan",
+      "Turned an expert-dependent process into a self-service app. Any user can choose a country and return and generate test data without waiting on one person",
+      "Found and documented a data gap: some countries, including India, are missing from the source content-details data. A fallback design is under way",
+      "Targets a process estimated at ~600 hours a year",
+    ],
     update: {
-      title: "2026 Update",
+      title: "What\u2019s Next: AI-Assisted Rebuild (December 2026)",
       points: [
-        "Tested the Alteryx test-generation tool across about 5 countries, proving it works across jurisdictions before a wider rollout.",
+        "The prototype proved the concept but is hard to maintain: about 900 tools, hard-coded values and dependence on shared servers. I wrote a full project history and a rebuild plan for a Python application, with every hard-coded value made configurable, reproducible runs using a random seed, and acceptance tests based on the five countries already proven.",
+        "I also wrote a complete Claude Code brief covering the data sources, an 88-column output layout, every transformation rule taken from the Alteryx logic, known defects and open questions. Claude Code is told to read the original workflows first and flag anywhere they differ from the brief.",
       ],
       seeAlso: { label: "India HSN Taxability Matrix", href: "#india-hsn-taxability-matrix" },
     },
-    stack: ["Alteryx", "Python", "SQL", "AI-Assisted Validation"],
-    category: "International Compliance · Automation",
+    stack: ["Alteryx Analytic Apps", "VAT Returns", "Test Data Generation", "Python", "Claude Code"],
+    category: "International Compliance \u00b7 Alteryx Apps \u00b7 AI-Assisted Rebuild",
+    caseStudyUrl: "/case-study/international-vat-test-data",
   },
 
   {
@@ -367,9 +405,9 @@ export const PROJECTS: Project[] = [
     problem:
       "Tax Research teams spent excessive time on repetitive document searching and jurisdictional lookups across 60+ documents.",
     approach:
-      "Developed an AI agent consolidating jurisdictional contact information into a single queryable experience. Advocated for human-in-the-loop design for accuracy and governance.",
+      "Developed an AI agent consolidating jurisdictional contact information into a single queryable experience, used for authority lookup and legislative change monitoring. Set a traceability standard that ties every AI-assisted conclusion to its primary source, and advocated for human-in-the-loop design for accuracy and governance.",
     impact:
-      "Significantly reduced time on repetitive research. Improved consistency and accessibility of institutional knowledge. Accelerated AI adoption across Tax Research teams.",
+      "Significantly reduced time on repetitive research. Improved consistency and accessibility of institutional knowledge. Made every AI-assisted answer traceable back to its primary source. Accelerated AI adoption across Tax Research teams.",
     stack: ["Copilot Studio", "Power Automate", "SharePoint", "Microsoft 365"],
     category: "AI Agents \u00b7 Knowledge Management",
   },
@@ -390,7 +428,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-// ─── Recent Work (May–Nov 2026) ───
+// ─── Recent Work (May–Dec 2026) ───
 export interface RecentWorkItem {
   title: string;
   description: string;
@@ -443,7 +481,99 @@ export const RECENT_WORK: RecentWorkItem[] = [
       "Documented how automation time savings are captured in the team\u2019s work tracking for dashboard reporting",
     tag: "Measurement",
   },
+  {
+    title: "AI Platform Evaluation",
+    description:
+      "Gave candid stakeholder feedback to leadership on an AI regulatory-intelligence platform\u2019s readiness for exemption certificate workflows",
+    tag: "AI \u00b7 Governance",
+  },
+  {
+    // PLACEHOLDER: confirm this description with Mervyn, or delete this item
+    title: "Return Reconciliation Tool",
+    description:
+      "Demoed a reconciliation tool for VAT returns and gathered feedback [confirm one-line description or remove]",
+    tag: "Automation",
+  },
 ];
+
+// ─── Quick AI Win (compact case study at the top of Recent Work) ───
+export interface QuickWin {
+  badge: string;
+  title: string;
+  kicker: string;
+  tags: string[];
+  summary: string;
+  sections: { heading: string; points: string[] }[];
+  whyItMatters: string;
+  skills: string[];
+}
+
+export const QUICK_WIN: QuickWin = {
+  badge: "Quick AI Win",
+  title: "All Rules Report Reducer: Point, Click, Extract",
+  kicker: "AI-Assisted Development \u00b7 Self-Service Data \u00b7 Safe Production Access",
+  tags: ["Claude Code", "Python", "SQL", "Web App", "Excel Export", "Read-Only Access"],
+  summary:
+    "Getting every tax rule for a set of jurisdictions out of the tax-rules database took three chained manual apps. With Claude Code, I first cut that to two simple steps an AI agent could call. I then turned it into a self-service web tool: pick a country and jurisdictions, review the exact SQL, and download Excel.",
+  sections: [
+    {
+      heading: "The Problem",
+      points: [
+        "The \u201CAll Rules Report\u201D extract took three chained manual apps: pick a state, pick local jurisdictions, run the extract. It was slow and error-prone.",
+        "It built a large intermediate table of about 20,000 jurisdiction labels just to fill a selection list.",
+        "It depended on hand-off files and hard-coded network paths.",
+        "An AI agent couldn\u2019t call it.",
+      ],
+    },
+    {
+      heading: "What I Built (with Claude Code)",
+      points: [
+        "Simplified the process: three chained steps became two simple, non-interactive steps. One looks up jurisdictions for the chosen states. The other writes every tax rule for those jurisdictions to Excel. The large intermediate table, the hand-off files, the chaining and the hard-coded paths are all gone. Database access uses fixed, read-only SQL, so user input never reaches the database. Both steps can be called by an AI agent.",
+        "Changed direction when the user\u2019s needs became clear: the user wanted simple self-service, not an agent-driven workflow. So I built a web app. Pick a country, then states or provinces (US and Canada first), then download the tax rules as Excel. It shows the exact SQL before anything runs and lets the user download it, uses a saved jurisdiction list so the database is only queried to extract rules or check for new jurisdictions, matches the look and dark mode of an existing internal tool, and runs only on the user\u2019s own machine, not exposed to the network.",
+        "Packaged it for teammates: a one-step setup that needs no admin rights, shared on a team drive. Along the way I fixed problems that only appeared on other people\u2019s PCs, such as a first-run prompt that made the tool hang and a database encryption requirement.",
+      ],
+    },
+    {
+      heading: "Safeguards for a Production System",
+      points: [
+        "Read-only access through one shared service account",
+        "Nothing runs without the user\u2019s approval, and the SQL is always shown first",
+        "No credentials stored in files",
+      ],
+    },
+    {
+      heading: "Results & Status",
+      points: [
+        "One self-service step replaces a multi-step manual process",
+        "A repeatable, auditable way to get jurisdiction-level tax rules into Excel",
+        "Passes its automated logic and interface tests; live rollout is in final testing",
+      ],
+    },
+  ],
+  whyItMatters:
+    "A small project with a pattern worth repeating. AI-assisted development turned a fragile legacy workflow into a safe, transparent self-service tool, and the design changed course as soon as the real user need was clear.",
+  skills: [
+    "Claude Code",
+    "AI-Assisted Development",
+    "Python",
+    "SQL",
+    "Web App Design",
+    "Secure Data Access",
+    "Process Simplification",
+    "User-Centered Design",
+  ],
+};
+
+// ─── Leadership callout ("Leading at Every Scale") ───
+export const LEADERSHIP = {
+  title: "Leading at Every Scale",
+  body: "I\u2019ve led three different teams over my career, each at a different stage of how Tax Research works. Between those roles I lead temporary project teams: people from Tax, Product, Engineering and Finance brought together to ship one automation or content change, then sent back to their home teams. Along the way I\u2019ve mentored 20+ analysts and researchers, some of whom now manage teams of their own.",
+  stats: [
+    { value: "3", label: "teams led" },
+    { value: "5\u20136", label: "people per team" },
+    { value: "20+", label: "mentored" },
+  ],
+};
 
 // ─── Toolkit (v2: Python 3, SQL 3, Power Query 3, +Qlik, +Tableau) ───
 export interface Tool {
@@ -482,6 +612,11 @@ export const TOOLKIT: ToolCategory[] = [
         name: "Power Automate",
         proficiency: 4,
         context: "Data ingestion workflows, notifications, SharePoint integration",
+      },
+      {
+        name: "REST APIs",
+        proficiency: 3,
+        context: "Connecting automations to web services and moving data between systems",
       },
     ],
   },
@@ -526,9 +661,10 @@ export const TOOLKIT: ToolCategory[] = [
         context: "Agent design \u2014 jurisdictional lookup, research archive",
       },
       {
-        name: "Claude",
+        name: "Claude & Claude Code",
         proficiency: 4,
-        context: "AI-assisted analysis, coding, and agent workflows",
+        context:
+          "AI-assisted analysis, coding, agent workflows and rebuilding legacy automations as maintainable code",
       },
     ],
   },
@@ -563,13 +699,13 @@ export interface Certification {
 }
 
 export const CERTIFICATIONS: Certification[] = [
+  { name: "Project Management Professional (PMP)", issuer: "PMI", year: "2022" },
+  { name: "Lean Six Sigma Black Belt", issuer: "\u2014", year: "2023" },
   {
     name: "Claude Certified Associate \u2013 Foundations",
     issuer: "Anthropic",
     year: "Valid Oct 2026 \u2013 Oct 2027",
   },
-  { name: "Project Management Professional (PMP)", issuer: "PMI", year: "2022" },
-  { name: "Lean Six Sigma Black Belt", issuer: "\u2014", year: "2023" },
   { name: "Alteryx Designer Advanced Certification", issuer: "Alteryx", year: "2020" },
   {
     name: "Vertex Certified Indirect Tax O Series 9.x Functional Implementer",
@@ -579,11 +715,11 @@ export const CERTIFICATIONS: Certification[] = [
     name: "Machine Learning with Python: Foundations",
     issuer: "LinkedIn Learning",
   },
+  { name: "Becoming an Agile Coach", issuer: "\u2014" },
   {
     name: "Corporate Control & Financial Management Certificate",
     issuer: "\u2014",
   },
-  { name: "Becoming an Agile Coach", issuer: "\u2014" },
 ];
 
 // ─── Education ───
@@ -668,7 +804,7 @@ export const THREE_CUPS = [
   {
     emoji: "\uD83E\uDDD1\u200D\uD83D\uDCBC",
     title: "The Analyst",
-    subtitle: "10+ years in tax technology",
+    subtitle: "12+ years in indirect tax",
     detail:
       "From reversing $330K in erroneous tax to architecting AI-enabled compliance",
   },

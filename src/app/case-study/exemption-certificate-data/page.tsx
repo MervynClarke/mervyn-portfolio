@@ -47,6 +47,8 @@ const DATA: CaseStudyData = {
   tools: ["Power BI", "SQL", "AI-Assisted Transformation"],
   results: [
     "Turned a repeated manual hunt into a reusable data source for product and customer requests",
+    "Covers a library of 244 unique exemption certificates across US and Canadian jurisdictions",
+    "Mapped exemption reasons to tax-engine reason codes so returns report correctly",
     "Laid the groundwork for a planned enhancement that matches exemption reasons to valid jurisdictions",
   ],
   whyItMatters:

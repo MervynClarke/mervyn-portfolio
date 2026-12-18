@@ -75,6 +75,45 @@ function TimelineEntry({
             {entry.period} &middot; {entry.location}
           </p>
 
+          {/* Role progression ladder */}
+          {entry.ladder && (
+            <div className="mt-4">
+              <ol className="relative border-l-2 border-tea-amber/30 dark:border-tea-amber-light/30 ml-1 space-y-2">
+                {entry.ladder.map((step, i) => (
+                  <li key={step.title} className="pl-4 relative">
+                    <span
+                      className={`absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ring-2 ring-white dark:ring-dark-card ${
+                        i === 0
+                          ? "bg-tea-amber dark:bg-tea-amber-light"
+                          : "bg-bamboo-light dark:bg-deep-forest"
+                      }`}
+                    />
+                    <p
+                      className={`text-sm font-sans ${
+                        i === 0
+                          ? "font-semibold text-charcoal dark:text-ceramic-white"
+                          : "text-charcoal/70 dark:text-ceramic-white/60"
+                      }`}
+                    >
+                      {step.title}
+                      {step.period && (
+                        <span className="font-normal text-xs text-charcoal/50 dark:text-ceramic-white/40">
+                          {" "}
+                          &middot; {step.period}
+                        </span>
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              {entry.ladderCaption && (
+                <p className="mt-3 text-xs font-mono uppercase tracking-wider text-tea-amber dark:text-tea-amber-light">
+                  {entry.ladderCaption}
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Description */}
           <p className="mt-4 text-sm font-sans text-charcoal/75 dark:text-ceramic-white/65 leading-relaxed">
             {entry.description}

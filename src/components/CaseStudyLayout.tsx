@@ -47,6 +47,8 @@ export interface CaseStudyData {
   validation?: { intro: string; points: string[] };
   results: (string | { lead: string; text: string })[];
   quote?: { text: string; source: string };
+  /** Optional forward-looking section shown after the results */
+  nextSteps?: { title: string; intro: string; points?: string[]; closing?: string };
   whyItMatters?: string;
   skills: string[];
 }
@@ -445,6 +447,37 @@ export default function CaseStudyLayout({ data }: { data: CaseStudyData }) {
         </motion.section>
 
         <Divider />
+
+        {/* ─── WHAT'S NEXT ─── */}
+        {data.nextSteps && (
+          <>
+            <motion.section {...sectionProps}>
+              <motion.h2 variants={fadeUp} className={`${h2Class} mb-4`}>
+                {data.nextSteps.title}
+              </motion.h2>
+              <motion.p variants={fadeUp} className={bodyClass}>
+                {data.nextSteps.intro}
+              </motion.p>
+              {data.nextSteps.points && (
+                <ul className="mt-4 space-y-3">
+                  {data.nextSteps.points.map((point, i) => (
+                    <motion.li key={i} variants={fadeUp} className="flex items-start gap-3">
+                      <span className="mt-2 h-2 w-2 rounded-full bg-tea-amber dark:bg-tea-amber-light shrink-0" />
+                      <span className={bodyClass}>{point}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              )}
+              {data.nextSteps.closing && (
+                <motion.p variants={fadeUp} className={`${bodyClass} mt-4`}>
+                  {data.nextSteps.closing}
+                </motion.p>
+              )}
+            </motion.section>
+
+            <Divider />
+          </>
+        )}
 
         {/* ─── WHY THIS MATTERS ─── */}
         {data.whyItMatters && (
