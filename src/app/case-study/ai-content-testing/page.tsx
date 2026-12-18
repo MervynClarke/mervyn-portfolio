@@ -61,6 +61,7 @@ const IMPACT_BULLETS = [
   "Enabled generation of test transactions for hundreds of rules per execution, removing prior scalability constraints",
   "Reduced reliance on manual, SME-driven test design while improving consistency and completeness of validation",
   "Significantly reduced technology and operational risk associated with tax content releases",
+  "Millions of scenario-level test records; coverage lifted from ~1% to a statistically defensible baseline; 50+ hours of manual review saved per release; edge cases and conflicting outcomes caught before release",
 ];
 
 const ARTIFACTS = [

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "@/hooks/useInView";
 import CountUp from "./CountUp";
-import { STATS } from "@/lib/data";
+import { STATS, LEADERSHIP } from "@/lib/data";
 
 const ease = [0.25, 0.1, 0.25, 1];
 
@@ -38,9 +38,9 @@ export default function Impact() {
         </motion.div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6">
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
           {STATS.map((stat) => (
-            <div key={stat.label} className="text-center">
+            <div key={stat.label} className="text-center w-[calc(50%-0.5rem)] sm:w-44">
               <div className="p-6 md:p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
                 <CountUp
                   target={stat.numericValue}
@@ -52,6 +52,29 @@ export default function Impact() {
             </div>
           ))}
         </div>
+
+        {/* Leadership callout */}
+        <motion.div
+          className="mt-20 max-w-3xl mx-auto p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.6, duration: 0.7, ease }}
+        >
+          <h3 className="font-display text-2xl md:text-3xl font-bold text-ceramic-white text-center">
+            {LEADERSHIP.title}
+          </h3>
+          <p className="mt-4 font-sans text-base md:text-lg text-bamboo-light/80 leading-relaxed">
+            {LEADERSHIP.body}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-10 gap-y-4">
+            {LEADERSHIP.stats.map((s) => (
+              <div key={s.label} className="text-center">
+                <p className="font-display text-3xl font-bold text-tea-amber-light">{s.value}</p>
+                <p className="text-xs md:text-sm font-sans text-ceramic-white/60">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Quote */}
         <motion.blockquote

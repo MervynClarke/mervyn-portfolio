@@ -74,14 +74,22 @@ export default function Hero() {
         </span>
       </h1>
 
-<motion.p
-  className="mt-4 text-lg md:text-2xl font-display text-tea-amber dark:text-tea-amber-light tracking-wider"
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 1.1, duration: 0.7, ease }}
->
-  Proud Father &middot; Remote Data Craftsman &middot; AI-Powered Tax Automation
-</motion.p>
+      <motion.p
+        className="mt-4 text-xl md:text-3xl font-display font-semibold text-center text-tea-amber dark:text-tea-amber-light tracking-wide"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.1, duration: 0.7, ease }}
+      >
+        Tax Technology &amp; AI Transformation Leader
+      </motion.p>
+      <motion.p
+        className="mt-2 text-base md:text-lg font-display text-center text-tea-amber/80 dark:text-tea-amber-light/80 tracking-wider"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.15, duration: 0.7, ease }}
+      >
+        Proud Father &middot; Remote Data Craftsman &middot; AI-Powered Tax Automation
+      </motion.p>
 
       <motion.div
         className="text-center mt-6 space-y-2"
@@ -91,6 +99,9 @@ export default function Hero() {
       >
         <p className="text-base md:text-lg font-sans text-charcoal/70 dark:text-ceramic-white/60">
           Principal Advisor, Tax Research &ndash; Tax Research Technology &middot; Vertex Inc. &middot; Nottingham, PA
+        </p>
+        <p className="max-w-2xl mx-auto text-base md:text-lg font-sans text-charcoal/80 dark:text-ceramic-white/70">
+          12 years in indirect tax on both sides of the Vertex engine: implementing it in-house, then shaping the content inside it.
         </p>
         <p className="text-base md:text-lg font-display italic text-clay-warm dark:text-bamboo-light">
           &ldquo;Making complex things clear, one workflow at a time.&rdquo;
@@ -118,36 +129,32 @@ export default function Hero() {
             </p>
             <p className="mt-3 text-sm font-sans text-charcoal/70 dark:text-ceramic-white/60 leading-relaxed">
               {cup.detail}
-            
             </p>
-            
-            <p className="text-bamboo-light/70 mt-3">
-              {cup.detail}{" "}
 
-              {cup.title === "The Researcher" && (
-                <Link
-                  href="/research-desk"
-                  className="text-tea-amber hover:underline ml-1 transition-colors"
-                >
-                  → Explore the Research Desk
-                </Link>
-              )}
-            </p>
+            {cup.title === "The Researcher" && (
+              <Link
+                href="/research-desk"
+                className="mt-3 inline-block text-sm text-tea-amber hover:underline transition-colors"
+              >
+                → Explore the Research Desk
+              </Link>
+            )}
 
           </motion.div>
         ))}
       </div>
         
       <div className="mt-20 w-full max-w-5xl">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-8">
           {STATS.map((stat) => (
-            <CountUp
-              key={stat.label}
-              target={stat.numericValue}
-              prefix={stat.prefix}
-              suffix={stat.suffix}
-              label={stat.label}
-            />
+            <div key={stat.label} className="w-[calc(50%-0.75rem)] sm:w-40">
+              <CountUp
+                target={stat.numericValue}
+                prefix={stat.prefix}
+                suffix={stat.suffix}
+                label={stat.label}
+              />
+            </div>
           ))}
         </div>
       </div>
