@@ -29,16 +29,9 @@ export const STATS: Stat[] = [
     suffix: "K+",
   },
   {
-    display: "[X] hrs/yr",
-    label: "Hours Returned to the Business Across [N] Automations (\u2248[X] FTE)",
-    numericValue: 0,
-    text: "[X] hrs/yr",
-  },
-  {
-    display: "~1% \u2192 [X]%",
-    label: "Content Test Coverage per Release",
-    numericValue: 0,
-    text: "~1% \u2192 [X]%",
+    display: "3,197",
+    label: "Hours Saved Through Automation",
+    numericValue: 3197,
   },
   {
     display: "~600",
@@ -319,7 +312,7 @@ export const PROJECTS: Project[] = [
     approach:
       "Designed AI-assisted automation to generate and validate test transactions at scale. Migrated legacy, manual workflows into standardized tooling using Alteryx Designer, Copilot-assisted Python and SQL, and structured rule inputs. The solution analyzes rule features, applies special categories, and programmatically generates Vertex-ready XML based on configurable grouping strategies (Country, State, Jurisdiction, or Rule ID).",
     impact:
-      "Reduced single-person dependency and transformed content testing from selective, manual validation into a scalable, coverage-driven model. Test coverage increased significantly beyond prior ~1% levels, enabling validation of hundreds of rules per execution, while saving about 40 hours a month (~500 a year) in test design effort, separate from the 50+ hours of manual review saved per release. The solution materially improved consistency, maintainability, and reduced both technology and operational risk.",
+      "Reduced single-person dependency and transformed content testing from selective, manual validation into a scalable, coverage-driven model. Test coverage increased significantly beyond prior ~1% levels, enabling validation of hundreds of rules per execution. The solution materially improved consistency, maintainability, and reduced both technology and operational risk.",
     impactPoints: [
       "Millions of scenario-level test records; coverage lifted from ~1% to a statistically defensible baseline; 50+ hours of manual review saved per release; edge cases and conflicting outcomes caught before release.",
     ],
