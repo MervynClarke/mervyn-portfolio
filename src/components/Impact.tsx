@@ -47,7 +47,6 @@ export default function Impact() {
                   prefix={stat.prefix}
                   suffix={stat.suffix}
                   label={stat.label}
-                  text={stat.text}
                 />
               </div>
             </div>
