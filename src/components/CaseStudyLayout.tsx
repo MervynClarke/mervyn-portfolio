@@ -47,6 +47,13 @@ export interface CaseStudyData {
   validation?: { intro: string; points: string[] };
   results: (string | { lead: string; text: string })[];
   quote?: { text: string; source: string };
+  /** Optional extra bullet sections, shown before (default) or after the results */
+  sections?: {
+    title: string;
+    intro?: string;
+    position?: "beforeResults" | "afterResults";
+    points: (string | { lead: string; text: string; subpoints?: string[] })[];
+  }[];
   /** Optional forward-looking section shown after the results */
   nextSteps?: { title: string; intro: string; points?: string[]; closing?: string };
   whyItMatters?: string;
@@ -406,6 +413,52 @@ export default function CaseStudyLayout({ data }: { data: CaseStudyData }) {
           </>
         )}
 
+        {/* ─── EXTRA SECTIONS (before results) ─── */}
+        {data.sections
+          ?.filter((sec) => (sec.position ?? "beforeResults") === "beforeResults")
+          .map((sec) => (
+            <Fragment key={sec.title}>
+              <motion.section {...sectionProps}>
+                <motion.h2 variants={fadeUp} className={`${h2Class} mb-4`}>
+                  {sec.title}
+                </motion.h2>
+                {sec.intro && (
+                  <motion.p variants={fadeUp} className={`mb-4 ${bodyClass}`}>
+                    {sec.intro}
+                  </motion.p>
+                )}
+                <ul className="space-y-3">
+                  {sec.points.map((point, i) => (
+                    <motion.li key={i} variants={fadeUp} className="flex items-start gap-3">
+                      <span className="mt-2 h-2 w-2 rounded-full bg-tea-amber dark:bg-tea-amber-light shrink-0" />
+                      <span className={bodyClass}>
+                        {typeof point === "string" ? (
+                          point
+                        ) : (
+                          <>
+                            <span className="font-semibold text-charcoal dark:text-ceramic-white">
+                              {point.lead}
+                            </span>{" "}
+                            {point.text}
+                            {point.subpoints && (
+                              <ul className="mt-2 ml-4 list-disc space-y-1">
+                                {point.subpoints.map((sp, j) => (
+                                  <li key={j}>{sp}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </>
+                        )}
+                      </span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.section>
+
+              <Divider />
+            </Fragment>
+          ))}
+
         {/* ─── RESULTS ─── */}
         <motion.section {...sectionProps}>
           <motion.h2 variants={fadeUp} className={`${h2Class} mb-6`}>
@@ -447,6 +500,52 @@ export default function CaseStudyLayout({ data }: { data: CaseStudyData }) {
         </motion.section>
 
         <Divider />
+
+        {/* ─── EXTRA SECTIONS (after results) ─── */}
+        {data.sections
+          ?.filter((sec) => (sec.position ?? "beforeResults") === "afterResults")
+          .map((sec) => (
+            <Fragment key={sec.title}>
+              <motion.section {...sectionProps}>
+                <motion.h2 variants={fadeUp} className={`${h2Class} mb-4`}>
+                  {sec.title}
+                </motion.h2>
+                {sec.intro && (
+                  <motion.p variants={fadeUp} className={`mb-4 ${bodyClass}`}>
+                    {sec.intro}
+                  </motion.p>
+                )}
+                <ul className="space-y-3">
+                  {sec.points.map((point, i) => (
+                    <motion.li key={i} variants={fadeUp} className="flex items-start gap-3">
+                      <span className="mt-2 h-2 w-2 rounded-full bg-tea-amber dark:bg-tea-amber-light shrink-0" />
+                      <span className={bodyClass}>
+                        {typeof point === "string" ? (
+                          point
+                        ) : (
+                          <>
+                            <span className="font-semibold text-charcoal dark:text-ceramic-white">
+                              {point.lead}
+                            </span>{" "}
+                            {point.text}
+                            {point.subpoints && (
+                              <ul className="mt-2 ml-4 list-disc space-y-1">
+                                {point.subpoints.map((sp, j) => (
+                                  <li key={j}>{sp}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </>
+                        )}
+                      </span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.section>
+
+              <Divider />
+            </Fragment>
+          ))}
 
         {/* ─── WHAT'S NEXT ─── */}
         {data.nextSteps && (

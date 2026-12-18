@@ -226,6 +226,35 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "Returns Reconciliation Assistant",
+    emoji: "\uD83E\uDDFE",
+    anchorId: "returns-reconciliation-assistant",
+    summary:
+      "A tool that proves a tax return agrees with its transactions, and flags where the transactions themselves are wrong. A real single-state filing of 24,482 transaction rows reconciles with zero findings across all four measures, and the same filing surfaced 148 rate findings that reconciliation alone would never see.",
+    problem:
+      "Returns analysts checked a filed return by hand, comparing a transaction detail report against a returns export line by line to find discrepancies. The work was slow and repetitive, and subtle errors got through. The export is a fixed-width file whose layout is only partly documented, and the two files measure the same sales at different grains.",
+    approach:
+      "A reconciliation tool with a command line and a Streamlit interface, built and proved in plain pandas before any interface existed. It runs in three phases:",
+    approachLabel: "What I Built",
+    approachPoints: [
+      "Reconciliation: aggregates both files to a common grain per tax area and compares taxable sales, exempt, non-taxable and tax. A root-cause layer names why a variance exists, and only calls it \u201Cexplained\u201D when one cause covers at least 80% of the variance.",
+      "Rate and category validation: flips the question from \u201Cdoes the return match the data?\u201D to \u201Cis the data itself right?\u201D by testing each transaction\u2019s rate against the shipped content database, on that transaction\u2019s own date.",
+      "Reason-code inventory: the analyst maps deduction reason codes to return lines, and per-line totals then tie back to the file.",
+      "Also runs on one file only, with rate findings split into high and low confidence.",
+    ],
+    impact: "",
+    impactPoints: [
+      "A real single-state filing (24,482 transaction rows, 234 tax areas) reconciles with zero findings across all four measures (234/234 ties)",
+      "148 rate findings on the same filing that reconciliation alone would never see, including tax charged on a category the jurisdiction doesn\u2019t levy",
+      "State-level rates matched the content database 6,746 of 6,746 times",
+      "Five self-contained test suites, all passing",
+    ],
+    stack: ["Python", "pandas", "Streamlit", "Plotly", "PyInstaller"],
+    category: "Returns \u00b7 Data Validation \u00b7 Python",
+    caseStudyUrl: "/case-study/returns-reconciliation-assistant",
+  },
+
+  {
     title: "Exemption Certificate Data Intelligence",
     emoji: "\uD83D\uDCD1",
     problem:
@@ -488,11 +517,10 @@ export const RECENT_WORK: RecentWorkItem[] = [
     tag: "AI \u00b7 Governance",
   },
   {
-    // PLACEHOLDER: confirm this description with Mervyn, or delete this item
-    title: "Return Reconciliation Tool",
+    title: "Returns Reconciliation Assistant",
     description:
-      "Demoed a reconciliation tool for VAT returns and gathered feedback [confirm one-line description or remove]",
-    tag: "Automation",
+      "A tool that proves a tax return agrees with its transactions, and flags where the transactions themselves are wrong",
+    tag: "Python \u00b7 Automation",
   },
 ];
 

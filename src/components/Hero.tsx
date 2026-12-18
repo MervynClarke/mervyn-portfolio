@@ -129,21 +129,16 @@ export default function Hero() {
             </p>
             <p className="mt-3 text-sm font-sans text-charcoal/70 dark:text-ceramic-white/60 leading-relaxed">
               {cup.detail}
-            
             </p>
-            
-            <p className="text-bamboo-light/70 mt-3">
-              {cup.detail}{" "}
 
-              {cup.title === "The Researcher" && (
-                <Link
-                  href="/research-desk"
-                  className="text-tea-amber hover:underline ml-1 transition-colors"
-                >
-                  → Explore the Research Desk
-                </Link>
-              )}
-            </p>
+            {cup.title === "The Researcher" && (
+              <Link
+                href="/research-desk"
+                className="mt-3 inline-block text-sm text-tea-amber hover:underline transition-colors"
+              >
+                → Explore the Research Desk
+              </Link>
+            )}
 
           </motion.div>
         ))}
